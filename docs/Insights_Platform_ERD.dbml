@@ -1,0 +1,157 @@
+// Insights Platform: ERD, draft 1. Paste into https://dbdiagram.io to edit.
+Project insights_platform {
+  database_type: 'PostgreSQL'
+}
+
+// ---------- Customer ----------
+Table projects [headercolor: #1F5FBF, note: 'One SaaS company that uses us'] {
+  id int [pk, increment]
+  name text [not null]
+  timezone text [not null, default: 'Africa/Cairo']
+  week_start smallint [not null, default: 6, note: '0 = Sunday, 6 = Saturday']
+  created_at timestamptz [not null, default: `now()`]
+}
+
+Table members [headercolor: #1F5FBF, note: 'LATER. Developers who can open the dashboard'] {
+  project_id int [not null]
+  github_id bigint [not null]
+  role text [not null]
+  indexes {
+    (project_id, github_id) [pk]
+  }
+}
+
+Table api_keys [headercolor: #1F5FBF, note: 'How the SaaS server proves who it is'] {
+  id int [pk, increment]
+  project_id int [not null]
+  key_hash bytea [not null, unique]
+  scopes "text[]" [not null]
+  created_at timestamptz [not null, default: `now()`]
+  revoked_at timestamptz
+}
+
+Table webhooks [headercolor: #1F5FBF, note: 'LATER. Where we send: results are ready'] {
+  id int [pk, increment]
+  project_id int [not null]
+  url text [not null]
+  secret bytea [not null, note: 'encrypted']
+}
+
+// ---------- Definitions ----------
+Table metrics [headercolor: #0F766E, note: 'What we measure, e.g. sales'] {
+  id int [pk, increment]
+  project_id int [not null]
+  key text [not null]
+  higher_is_better boolean [not null, default: true]
+  dimensions "text[]" [not null]
+  indexes {
+    (project_id, key) [unique]
+  }
+}
+
+Table tenants [headercolor: #0F766E, note: 'One store'] {
+  id int [pk, increment]
+  project_id int [not null]
+  external_id text [not null, note: 'the id the SaaS uses']
+  attributes jsonb [not null, default: '{}', note: 'type and size']
+  created_at timestamptz [not null, default: `now()`]
+  indexes {
+    (project_id, external_id) [unique]
+  }
+}
+
+Table segments [headercolor: #0F766E, note: 'One combination, e.g. skincare + social'] {
+  id int [pk, increment]
+  project_id int [not null]
+  metric_id int [not null]
+  dims jsonb [not null]
+  indexes {
+    (metric_id, dims) [unique]
+  }
+}
+
+// ---------- Data ----------
+Table data_points [headercolor: #B7791F, note: 'The numbers. Largest table'] {
+  tenant_id int [not null]
+  segment_id int [not null]
+  day date [not null]
+  project_id int [not null]
+  value numeric(14,2) [not null]
+  indexes {
+    (tenant_id, segment_id, day) [pk]
+  }
+}
+
+Table tenant_days [headercolor: #B7791F, note: 'Which days have arrived'] {
+  tenant_id int [not null]
+  metric_id int [not null]
+  day date [not null]
+  project_id int [not null]
+  payload_hash bytea [not null]
+  received_at timestamptz [not null, default: `now()`]
+  indexes {
+    (tenant_id, metric_id, day) [pk]
+  }
+}
+
+// ---------- Results ----------
+Table runs [headercolor: #6D3FA9, note: 'One weekly analysis'] {
+  id int [pk, increment]
+  project_id int [not null]
+  metric_id int [not null]
+  week_start date [not null]
+  status text [not null, note: 'queued, running, done, failed']
+  engine_version text [not null]
+  error text
+  finished_at timestamptz
+}
+
+Table insights [headercolor: #6D3FA9, note: 'What we found for one store in one week'] {
+  id bigint [pk, increment]
+  project_id int [not null]
+  tenant_id int [not null]
+  metric_id int [not null]
+  run_id int [not null]
+  week_start date [not null]
+  impact numeric(14,2) [not null]
+  payload jsonb [not null]
+  indexes {
+    (tenant_id, metric_id, week_start) [unique]
+  }
+}
+
+Table benchmarks [headercolor: #6D3FA9, note: 'LATER. Middle value of similar stores'] {
+  run_id int [not null]
+  peer_key text [not null]
+  dims jsonb [not null]
+  project_id int [not null]
+  median real [not null]
+  n int [not null, note: 'must be 20 or more']
+  indexes {
+    (run_id, peer_key, dims) [pk]
+  }
+}
+
+Table feedback [headercolor: #6D3FA9, note: 'LATER. Was it useful?'] {
+  insight_id bigint [pk]
+  project_id int [not null]
+  useful boolean [not null]
+  created_at timestamptz [not null, default: `now()`]
+}
+
+Ref: projects.id < members.project_id [delete: cascade]
+Ref: projects.id < api_keys.project_id [delete: cascade]
+Ref: projects.id < webhooks.project_id [delete: cascade]
+Ref: projects.id < metrics.project_id [delete: cascade]
+Ref: projects.id < tenants.project_id [delete: cascade]
+Ref: metrics.id < segments.metric_id [delete: cascade]
+Ref: metrics.id < runs.metric_id [delete: cascade]
+Ref: metrics.id < tenant_days.metric_id [delete: cascade]
+Ref: metrics.id < insights.metric_id [delete: cascade]
+Ref: tenants.id < tenant_days.tenant_id [delete: cascade]
+Ref: tenants.id < data_points.tenant_id [delete: cascade]
+Ref: tenants.id < insights.tenant_id [delete: cascade]
+Ref: segments.id < data_points.segment_id [delete: cascade]
+Ref: runs.id < insights.run_id [delete: cascade]
+Ref: runs.id < benchmarks.run_id [delete: cascade]
+Ref: insights.id - feedback.insight_id [delete: cascade]
