@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "test": "jest",
+    "test:accuracy": "jest --config accuracy/jest.config.js",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
