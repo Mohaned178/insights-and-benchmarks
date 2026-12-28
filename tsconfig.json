@@ -8,5 +8,5 @@
     "skipLibCheck": true,
     "types": ["node", "jest"]
   },
-  "include": ["src", "accuracy"]
+  "include": ["src", "accuracy", "integration-tests", "medusa-config.ts"]
 }
