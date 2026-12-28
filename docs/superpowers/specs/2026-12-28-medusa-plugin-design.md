@@ -178,7 +178,7 @@ A section under about 8% of the store can't be reported even if its sales stop, 
 | Second split | `sales_channel_id` of the order | If only one channel has orders in the 13 weeks: the country, see below |
 | Count | Order lines | 3 shirts of one kind in one order count as 1. A line with quantity 0 (removed by an edit) does not count **[Call 7]** |
 | Money | `unit_price × quantity` | Before discounts **[Call 8]**. Shown only, never used to decide. Left empty if the counted orders use more than one currency |
-| Left out | Cancelled orders, draft orders | Returns are not subtracted |
+| Left out | Cancelled orders, draft orders | Returns are not subtracted. Items sent in an exchange count in the original order's week, because Medusa adds them to that order |
 
 **Order date [Decided].** Medusa has no "placed" date, only `created_at`. A draft order turned into an order keeps the draft's date. Imported orders may carry the day they were imported, and then the numbers are wrong. The README warns about this.
 
@@ -324,6 +324,7 @@ Medusa starts a plugin's jobs without extra setup, but only in a server whose wo
 - That it suits stores with about 300 lines a week or more, and does not run under 100.
 - The 8% limit, and that a section can be named with its main channel although it fell in all of them.
 - The warning about the dates of imported orders.
+- The warning about exchanges: in a category where about a fifth of the lines are exchanged later, old weeks grow and the newest week can look like a drop. **[Decided]**
 - That it says where and never why, and that nothing leaves the store.
 - A picture of the page with an invented store, marked as an example. The accuracy measured on the real store, as counts and percentages, with credit to *Online Retail II* (its license, CC BY 4.0, asks for it). **[Call 22]**
 
@@ -364,7 +365,7 @@ Medusa starts a plugin's jobs without extra setup, but only in a server whose wo
 
 6. A new Medusa project shows the page right after installing, and a result within an hour.
 
-7. With 100,000 orders in 13 weeks, reading takes under a minute and memory does not grow with the number of orders. The measured time goes in the README. This is measured first in build step 3, because a bad result puts approach A in doubt; then stop and ask Mohanad. **[Call 25]**
+7. With 100,000 orders in 13 weeks, reading takes under two minutes and memory does not grow with the number of orders. (It was one minute. Mohanad raised it on 28 December 2026, after the first measurement, so that reading only uses Medusa's public API. Measured on the final code: 75 seconds on Medusa 2.25.5 and 129 on 2.18.0. Mohanad accepted the second.) Both times go in the README. This is measured first in build step 3, because a bad result puts approach A in doubt; then stop and ask Mohanad. **[Call 25]**
 
 If a change makes point 2 worse, stop and report it.
 
