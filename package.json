@@ -1,7 +1,31 @@
 {
   "name": "medusa-plugin-weekly-check",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "private": true,
+  "description": "Checks a Medusa store's sales every week and tells the owner which part fell, and by how much.",
+  "keywords": [
+    "medusa-v2",
+    "medusa-plugin-integration",
+    "medusa-plugin-analytics"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mohaned178/insights-and-benchmarks.git"
+  },
+  "files": [
+    ".medusa/server/src",
+    "!**/__tests__"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    "./.medusa/server/src/modules/*": "./.medusa/server/src/modules/*/index.js",
+    "./admin": {
+      "import": "./.medusa/server/src/admin/index.mjs",
+      "require": "./.medusa/server/src/admin/index.js",
+      "default": "./.medusa/server/src/admin/index.js"
+    }
+  },
   "scripts": {
     "test": "jest",
     "test:accuracy": "jest --config accuracy/jest.config.js",
@@ -9,7 +33,29 @@
     "test:large": "node --expose-gc --experimental-vm-modules node_modules/jest/bin/jest.js --config integration-tests/jest.config.js --testMatch=**/large/*.spec.ts --runInBand --forceExit",
     "preview": "node --env-file=.env integration-tests/preview.js",
     "measure:reading": "node --expose-gc --env-file=.env integration-tests/large/reading-time.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepack": "medusa plugin:build"
+  },
+  "peerDependencies": {
+    "@medusajs/admin-sdk": "^2.18.0",
+    "@medusajs/framework": "^2.18.0",
+    "@medusajs/js-sdk": "^2.18.0",
+    "@medusajs/ui": "^4.2.0",
+    "react": "^18.3.1 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@medusajs/admin-sdk": {
+      "optional": true
+    },
+    "@medusajs/js-sdk": {
+      "optional": true
+    },
+    "@medusajs/ui": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@medusajs/admin-sdk": "2.25.5",
