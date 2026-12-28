@@ -2,6 +2,7 @@
 import { existsSync } from "node:fs"
 import { join } from "node:path"
 import { checkWeek, type EngineResult, type Section } from "../src/engine"
+import { dayOf, groupOf, GROUPS, sideOf, weekOf } from "./groups"
 import { cleanSales, readSales, type Sale } from "./read-sales"
 
 const FILE = join(__dirname, "../docs/online+retail+ii/online_retail_II.xlsx")
@@ -10,38 +11,10 @@ if (!hasFile) console.warn(`Real store test skipped: ${FILE} is not on this comp
 
 jest.setTimeout(180_000)
 
-const GROUPS: [group: string, words: string][] = [
-  ["christmas", "CHRISTMAS XMAS ADVENT SANTA REINDEER SNOWFLAKE SNOWMAN"],
-  ["bags", "BAG HANDBAG PURSE SHOPPER LUGGAGE RUCKSACK"],
-  [
-    "kitchen",
-    "MUG CUP TEA CAKE PLATE BOWL JAM LUNCH BOTTLE KITCHEN BAKING SPOON GLASS TIN TRAY NAPKIN JUG CUTLERY COASTER APRON EGG RECIPE COFFEE JAR FOOD SNACK DOILY",
-  ],
-  ["lights and candles", "LIGHT CANDLE LANTERN LAMP INCENSE"],
-  [
-    "paper and party",
-    "CARD PAPER WRAP NOTEBOOK PENCIL STICKER TISSUE RIBBON PEN BUNTING BALLOON PARTY GARLAND STATIONERY CHALK TAPE",
-  ],
-  [
-    "decor",
-    "SIGN FRAME CLOCK HEART HANGER HOOK DOORMAT CUSHION MIRROR DRAWER CABINET DECORATION HOLDER WALL BOX FLOWER WREATH KNOB STAND",
-  ],
-  ["other", ""], // every description contains "", so this one takes the rest
-]
 const SIDES = ["UK", "abroad"]
 
-const groupOf = (description: string): string => {
-  const text = description.toUpperCase()
-  return GROUPS.find(([, words]) => words.split(" ").some((word) => text.includes(word)))![0]
-}
-const sideOf = (country: string) => (country === "United Kingdom" ? "UK" : "abroad")
-
-const FIRST_MONDAY = 40147 // 30 November 2009, as Excel counts days
 const WEEKS = 106
 const LAST_FULL_WEEK = 104
-const weekOf = (date: number) => Math.floor((Math.floor(date) - FIRST_MONDAY) / 7)
-const dayOf = (week: number) =>
-  new Date(Date.UTC(2009, 10, 30 + 7 * week)).toISOString().slice(0, 10)
 
 const sum = (values: number[]) => values.reduce((total, value) => total + value, 0)
 
