@@ -198,6 +198,7 @@ describe("how many weeks the store has", () => {
     ["week 0", "2026-09-28T12:00:00Z", 12],
     ["the week before week 0", "2026-09-27T12:00:00Z", 13],
     ["a year before", "2025-12-22T12:00:00Z", 13],
+    ["the empty date of a faulty import", "0001-01-01T00:00:00Z", 13],
   ])("oldest order: %s", (_, oldest, expected) => {
     expect(count([], oldest === null ? null : new Date(oldest)).weekCount).toBe(expected)
   })

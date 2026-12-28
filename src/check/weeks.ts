@@ -20,7 +20,8 @@ export function dateIn(timezone: string): (moment: Date) => string {
   return (moment) => {
     const parts = format.formatToParts(moment)
     const part = (type: string) => parts.find((item) => item.type === type)!.value
-    return `${part("year")}-${part("month")}-${part("day")}`
+    // A faulty import can leave the year 1, which is no date without the zeros.
+    return `${part("year").padStart(4, "0")}-${part("month")}-${part("day")}`
   }
 }
 
