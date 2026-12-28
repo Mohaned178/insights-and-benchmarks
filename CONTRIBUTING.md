@@ -30,7 +30,7 @@ The tests and the preview make their own temporary databases and delete them.
 | `pnpm preview` | Opens a store with invented results, to see the page. Press Enter for the next state |
 | `pnpm test` | Unit tests |
 | `pnpm typecheck` | Type check |
-| `pnpm test:accuracy` | The engine on simulated stores and on the real store |
+| `pnpm test:accuracy` | The engine on simulated stores and on the real store. Also checks the README's table of store sizes |
 | `pnpm test:integration` | Job, table and route inside Medusa. A few minutes |
 | `pnpm test:large` | The real store's orders inside Medusa |
 | `npm pack --dry-run` | Builds the package and lists its files |

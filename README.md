@@ -81,7 +81,7 @@ A part is a category at any level, a sales channel, or a category in one channel
 
 ## How accurate is it?
 
-We tested it on two years of a real shop's sales, about one million order lines. That shop sells about 8,000 lines in a usual week. **In a smaller store more drops are missed, above all partial ones.**
+We tested it on two years of a real shop's sales, about one million order lines. That shop sells about 8,000 lines in a usual week. **In a smaller store more drops are missed,** see the last table.
 
 - **75 weeks, unchanged:** a part was named once. Sales abroad had really fallen that week, from 987 lines to 368. In 5 other weeks the page would say that the whole store was quieter. Weeks around the Christmas closures were left out.
 - **Drops that we added,** to parts of at least 10% of the shop:
@@ -96,6 +96,18 @@ We tested it on two years of a real shop's sales, about one million order lines.
 The last row shows a limit. About 92% of that shop's lines come from one country, so the page names the group *in that country*, not the whole group.
 
 That shop has no category tree, so its products were grouped by words in their names. Stores with three levels of categories could only be simulated: with 1,000 lines a week, when a category of 10% to 60% of the store stopped, nearly every case was found, and about 8 of 10 had exactly the right name. The others named a different part, often only a piece of that category. The rules were tuned on the same real shop, and no second shop has confirmed them yet.
+
+**The size of your store matters.** This table comes from simulated stores, so a real store can do better or worse. One part, 10% to 60% of the store, falls in the last week. Each range goes from the hardest kind of part to find to the easiest:
+
+| Lines a week | Sales stop: found | Fall by 80%: found | Fall by 50%: found | False alerts |
+|---|---|---|---|---|
+| 200 | 63–89% | 35–71% | 8–28% | 0.8% |
+| 300 | 84–96% | 59–85% | 14–44% | 1.0% |
+| 500 | 96–99% | 78–95% | 25–66% | 0.6% |
+| 1,000 | 99–100% | 89–98% | 34–82% | 0.4% |
+| 8,000 | 100% | 94–99% | 36–88% | 0.0% |
+
+A false alert is a week in which nothing fell, but a part was named. Falls by half are often missed in every store, so "No clear drop" does not mean that nothing fell.
 
 Data: Chen, D. (2012). *Online Retail II* [Dataset]. UCI Machine Learning Repository. [doi.org/10.24432/C5CG6D](https://doi.org/10.24432/C5CG6D). License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We cleaned and grouped it.
 
