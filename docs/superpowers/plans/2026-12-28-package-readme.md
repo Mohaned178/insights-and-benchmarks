@@ -20,7 +20,7 @@ Status: on 28 December 2026 Mohanad asked for this plan and said to start buildi
 |---|---|---|
 | 1 | The final package name | **Answered on 28 December:** `medusa-plugin-weekly-check` |
 | 2 | The licence. The GitHub repository is public and has none, so today nobody may legally use the code. Medusa's own plugins use MIT, and I recommend it. Which name goes in it? | **Answered on 28 December:** MIT, in Mohanad's name |
-| 3 | When to publish, and with which npm account | `"private": true` stays, so `npm publish` refuses |
+| 3 | When to publish, and with which npm account | **Answered on 28 December:** after his own review, with his own npm account |
 
 **With a proposed answer**
 
@@ -151,8 +151,8 @@ Medusa's own template for 2.25.6 does not install with npm (two versions of `@me
 
 ## Publishing: only with Mohanad's yes
 
-1. Mohanad says when to publish. Then remove `"private": true`.
-2. Merge into `main` and push. The picture in the README is only visible after that.
+1. Done on 28 December: `"private": true` is removed.
+2. Done on 28 December: merged into `main` and pushed.
 3. `npm publish --dry-run`, and read the list of files.
 4. Mohanad logs in to npm himself and runs `npm publish`. A published version can never be replaced, only followed by a new one.
 5. Install it once from npm in a new store.

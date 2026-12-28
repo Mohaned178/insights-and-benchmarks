@@ -2,7 +2,7 @@
 
 A free Medusa plugin that checks a store's sales every week and tells the owner which part fell, and by how much. It says where, never why.
 
-**Current stage: all five steps of the design's section 11 are built. The package, `medusa-plugin-weekly-check` under the MIT licence, is not published. Publishing needs Mohanad's yes in this session. Until then `"private": true` stays in `package.json`.**
+**Current stage: all five steps of the design's section 11 are finished. Version 0.1.0 of `medusa-plugin-weekly-check` (MIT) is ready, but not on npm yet. Mohanad logs in to npm and runs `npm publish` himself.**
 
 ## Read first
 
