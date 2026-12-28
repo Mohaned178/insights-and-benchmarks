@@ -1,6 +1,6 @@
 # Insights + Benchmarks: project brief
 
-Last updated: 28 December 2026. Status: design approved, no code written yet.
+Last updated: 28 December 2026. Status: steps 1 to 4 of the design's build order are finished. The package and README are next.
 
 Read this file first. It replaces the chat history. When it disagrees with another file in `docs/`, this file wins.
 
@@ -181,7 +181,7 @@ Segments here are product group and UK or abroad. The alert "sales fell 10%" wou
 
 The database and queue design was tested on a local PostgreSQL 19: 4 platforms sending at once, 1.6 million rows, 3 workers, and a worker killed in the middle of a job. Nothing was lost or counted twice.
 
-**Not tested:** a second real store, Medusa, Render, Neon, webhook retries, and any API code. Nobody has confirmed that they would pay for this.
+**Not tested:** a second real store, Render, Neon, webhook retries, and the API of stage two. The plugin was tested inside Medusa 2.18.0 and 2.25.5. Nobody has confirmed that they would pay for this.
 
 ## 6. Limits we found
 

@@ -299,9 +299,27 @@ One item, "Weekly check", in the admin menu. **[Decided]** The page shows the ne
 | `none` | "No clear drop this week. Small drops can be missed." |
 | `not_enough_data`, fewer than 13 weeks | "Collecting history: 7 of 12 weeks." The number is the weeks that exist without the one being checked, and never below 0 |
 | `not_enough_data`, too few sales | "Too few sales to check: about 60 lines in a usual week. At least 100 are needed." |
-| Newest row older than 9 days | The last result with its date, and "The check has not run since then." |
+| Newest row older than 9 days | The last result, and above it "Last checked on 28 Dec 2026. The check has not run since then." The date is the day of the check |
+| While loading | "Loading…" |
+| The request fails | "The result could not be loaded. Reload the page to try again." |
 
 The exact wording above, English only, and a small chart drawn in the page itself without a chart package: **[Call 20]**
+
+Details of the page **[Decided]**:
+
+- **The percentage in the title** is not saved. The page works it out from `usual_count` and `week_count`, with the engine's own formula. It is shown as at least 0.1% and at most 99.9%, unless nothing was sold.
+- **Whole store:** "18.5% below its usual week", "3.2% above its usual week" or "the same as its usual week". Here too, "100% below" only if nothing was sold.
+- **The chart** is only shown for `finding`.
+- **The table of `whole_store`** shows every top-level category, the largest usual count first.
+- **Some saved names do not fit a sentence.** The row keeps them, and the page writes:
+
+| Saved | In the title | After "Start by looking at" |
+|---|---|---|
+| Only a side, no category | Sales | sales |
+| "No category" | Products without a category | products without a category |
+| "Abroad" | from abroad | abroad |
+| "Unknown channel" | from an unknown channel | in an unknown channel |
+| "Unknown country" | from an unknown country | in an unknown country |
 
 ## 9. Installing
 

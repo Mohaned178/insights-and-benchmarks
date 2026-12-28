@@ -2,7 +2,7 @@
 
 A free Medusa plugin that checks a store's sales every week and tells the owner which part fell, and by how much. It says where, never why.
 
-**Current stage: the engine is finished (`src/engine`). The plugin needs its own approved plan first. Do not write plugin code or install packages until Mohanad says so in this session.**
+**Current stage: steps 1 to 4 of the design's section 11 are finished: engine, accuracy tests, job with table and route, page. Step 5, the package and README, needs its own approved plan first. Do not start it or install packages until Mohanad says so in this session.**
 
 ## Read first
 
@@ -126,7 +126,7 @@ One package. The engine is a folder inside it, not a separate package.
 | `src/engine` | Weekly numbers in, one result out | Import Medusa, or use a database, network, clock, environment variables or randomness |
 | The rest of `src` | Medusa's own layout: hourly job, one table (`weekly_check`), one admin route, the card | Calculate anything the engine should calculate |
 
-The engine is finished. The rest of `src` does not exist yet.
+Both exist. `src/check` reads and counts the orders, and `src/admin` is the page.
 
 ## Stack
 
