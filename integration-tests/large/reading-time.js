@@ -3,18 +3,11 @@
 // Plain Node, because Jest makes the reading itself about twice as slow. Run: pnpm measure:reading
 const assert = require("node:assert")
 const { monitorEventLoopDelay } = require("node:perf_hooks")
-const { transformFileSync } = require("@swc/core")
 
 process.env.NODE_ENV = "test"
-process.env.MEDUSA_DISABLE_TELEMETRY = "true"
 
-require.extensions[".ts"] = (module, file) => {
-  const options = { jsc: { parser: { syntax: "typescript" }, target: "es2021" }, module: { type: "commonjs" } }
-  module._compile(transformFileSync(file, options).code, file)
-}
-
+const withoutJest = require("../without-jest")
 const { ContainerRegistrationKeys, Modules } = require("@medusajs/framework/utils")
-const { medusaIntegrationTestRunner } = require("@medusajs/test-utils")
 const { readOrders } = require("../../src/check/read-orders")
 const { createOrders } = require("../orders")
 
@@ -141,25 +134,4 @@ async function main({ dbConnection, getContainer }) {
   assert(result.seconds < 120, "reading takes two minutes or more")
 }
 
-// Medusa's test runner expects Jest's hooks. It creates a temporary database and deletes it.
-const hooks = {}
-for (const name of ["beforeAll", "beforeEach", "afterEach", "afterAll"]) {
-  globalThis[name] = (run) => (hooks[name] = run)
-}
-globalThis.describe = (_, run) => run()
-
-medusaIntegrationTestRunner({
-  testSuite: async (options) => {
-    let exitCode = 0
-    try {
-      await hooks.beforeAll()
-      await hooks.beforeEach()
-      await main(options)
-    } catch (error) {
-      console.error(error)
-      exitCode = 1
-    }
-    await hooks.afterAll()
-    process.exit(exitCode)
-  },
-})
+withoutJest(main)
