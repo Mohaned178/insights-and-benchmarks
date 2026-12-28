@@ -1,5 +1,7 @@
 # Weekly check for Medusa
 
+[![tests](https://github.com/Mohaned178/insights-and-benchmarks/actions/workflows/tests.yml/badge.svg)](https://github.com/Mohaned178/insights-and-benchmarks/actions/workflows/tests.yml)
+
 A free Medusa plugin that checks your store's sales once a week and tells you which part fell, and by how much. It says where, never why. When nothing is clear, it says so.
 
 ![The Weekly check page: Dresses from Marketplace fell 95%, 10 lines this week, usually 200](https://raw.githubusercontent.com/Mohaned178/insights-and-benchmarks/main/docs/weekly-check.png)
@@ -114,6 +116,10 @@ Data: Chen, D. (2012). *Online Retail II* [Dataset]. UCI Machine Learning Reposi
 - **It reads** the orders of the last 13 weeks, in small pages: their date, status, channel, currency, shipping country and lines, and the categories of the products. Once a week, or again the next hour if it failed. 100,000 orders took 75 seconds on Medusa 2.25.5 and 129 seconds on 2.18.0, on a normal computer.
 - **It saves** one row a week, in its own table `weekly_check`: the result, the names of categories and of the channel or country, the weekly counts, and the value with its currency. Never customer names, emails, order numbers or product names.
 - **Nothing leaves your store.** No telemetry, no outside requests.
+
+## Questions and changes
+
+Found a wrong result or a bug? Open an [issue](https://github.com/Mohaned178/insights-and-benchmarks/issues). How to run and test the project is in [CONTRIBUTING.md](https://github.com/Mohaned178/insights-and-benchmarks/blob/main/CONTRIBUTING.md), and what changed in each version in [CHANGELOG.md](https://github.com/Mohaned178/insights-and-benchmarks/blob/main/CHANGELOG.md).
 
 ## License
 
