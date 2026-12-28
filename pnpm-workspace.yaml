@@ -6,6 +6,9 @@ allowBuilds:
   msgpackr-extract: false
   protobufjs: false
 
-# Medusa expects its own packages at the top of node_modules.
+# Medusa expects these at the top of node_modules (its pnpm guide).
 publicHoistPattern:
   - '*@medusajs/*'
+  - '@tanstack/react-query'
+  - react-i18next
+  - react-router-dom
