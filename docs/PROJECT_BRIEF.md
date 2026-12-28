@@ -1,6 +1,6 @@
 # Insights + Benchmarks: project brief
 
-Last updated: 28 December 2026. Status: steps 1 to 4 of the design's build order are finished. The package and README are next.
+Last updated: 28 December 2026. Status: all five steps of the design's build order are built. The package is not published yet.
 
 Read this file first. It replaces the chat history. When it disagrees with another file in `docs/`, this file wins.
 
@@ -181,7 +181,7 @@ Segments here are product group and UK or abroad. The alert "sales fell 10%" wou
 
 The database and queue design was tested on a local PostgreSQL 19: 4 platforms sending at once, 1.6 million rows, 3 workers, and a worker killed in the middle of a job. Nothing was lost or counted twice.
 
-**Not tested:** a second real store, Render, Neon, webhook retries, and the API of stage two. The plugin was tested inside Medusa 2.18.0 and 2.25.5. Nobody has confirmed that they would pay for this.
+**Not tested:** a second real store, Render, Neon, webhook retries, and the API of stage two. The plugin was tested inside Medusa 2.18.0 and 2.25.5, and as an installed package in new stores on 2.18.0 and 2.25.6. Nobody has confirmed that they would pay for this.
 
 ## 6. Limits we found
 
@@ -210,7 +210,7 @@ The database and queue design was tested on a local PostgreSQL 19: 4 platforms s
 
 ## 7. Open questions
 
-For the first version: see `docs/superpowers/specs/2026-12-28-medusa-plugin-design.md`. Only the final package name is open.
+For the first version: see `docs/superpowers/specs/2026-12-28-medusa-plugin-design.md`. The package name is `medusa-plugin-weekly-check` and the licence is MIT. Mohanad decided both on 28 December 2026.
 
 For stage two only:
 

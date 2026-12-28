@@ -332,7 +332,11 @@ The order matters: the migration only sees plugins that are already in the confi
 4. start Medusa
 ```
 
-`medusa-plugin-weekly-check` is a working name. It was free on npm on 28 December 2026. Mohanad chooses the final name before publishing. The npm keywords are `medusa-v2`, `medusa-plugin-integration` and `medusa-plugin-analytics`. **[Call 21]** Medusa says only third-party integrations are listed, so listing is likely, not certain.
+`medusa-plugin-weekly-check` is the final name, and the licence is MIT. **[Decided]** The name was free on npm on 28 December 2026. The npm keywords are `medusa-v2`, `medusa-plugin-integration` and `medusa-plugin-analytics`. **[Call 21]** Medusa says only third-party integrations are listed, so listing is likely, not certain.
+
+**What the package contains.** Only the compiled plugin, `.medusa/server/src` without its tests, plus `package.json`, the README and the licence. Medusa's build also compiles the tests, the accuracy scripts and `medusa-config.ts`; the `files` list in `package.json` keeps them out.
+
+**What it expects from the store.** `@medusajs/framework` 2.18 or newer. The page also uses Medusa's `admin-sdk`, `js-sdk` and `ui` packages and React. `admin-sdk` is in the `package.json` of Medusa's own template, and the others come with its dashboard. So they are declared as optional: npm then never adds a second React. The plugin installs no package of its own.
 
 Medusa starts a plugin's jobs without extra setup, but only in a server whose worker mode is `shared` (the default) or `worker`.
 
