@@ -153,6 +153,6 @@ Medusa's own template for 2.25.6 does not install with npm (two versions of `@me
 
 1. Done on 28 December: `"private": true` is removed.
 2. Done on 28 December: merged into `main` and pushed.
-3. `npm publish --dry-run`, and read the list of files.
-4. Mohanad logs in to npm himself and runs `npm publish`. A published version can never be replaced, only followed by a new one.
-5. Install it once from npm in a new store.
+3. Done on 28 December: `npm publish --dry-run`, and read the list of files.
+4. Done on 28 December: Mohanad logged in to npm himself and published 0.1.0. A published version can never be replaced, only followed by a new one.
+5. Not repeated from npm: the file there has the same checksum as the one already tested in a new store.

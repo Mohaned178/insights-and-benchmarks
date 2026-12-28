@@ -329,7 +329,7 @@ The order matters: the migration only sees plugins that are already in the confi
 4. start Medusa
 ```
 
-`medusa-plugin-weekly-check` is the final name, and the licence is MIT. **[Decided]** The name was free on npm on 28 December 2026. The npm keywords are `medusa-v2`, `medusa-plugin-integration` and `medusa-plugin-analytics`. **[Call 21]** Medusa says only third-party integrations are listed, so listing is likely, not certain.
+`medusa-plugin-weekly-check` is the final name, and the licence is MIT. **[Decided]** The package has been on npm since 28 December 2026. The npm keywords are `medusa-v2`, `medusa-plugin-integration` and `medusa-plugin-analytics`. **[Call 21]** Medusa says only third-party integrations are listed, so listing is likely, not certain.
 
 **What the package contains.** Only the compiled plugin, `.medusa/server/src` without its tests, plus `package.json`, the README and the licence. Medusa's build also compiles the tests, the accuracy scripts and `medusa-config.ts`; the `files` list in `package.json` keeps them out.
 

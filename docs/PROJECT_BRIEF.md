@@ -1,6 +1,6 @@
 # Insights + Benchmarks: project brief
 
-Last updated: 28 December 2026. Status: all five steps of the design's build order are finished. Version 0.1.0 is ready to publish on npm.
+Last updated: 28 December 2026. Status: all five steps of the design's build order are finished. The plugin is on npm, starting with version 0.1.0.
 
 Read this file first. It replaces the chat history. When it disagrees with another file in `docs/`, this file wins.
 
@@ -81,7 +81,7 @@ The engine is the same in both.
 3. **Run the engine on the real data.** If it fails here, change it before building more.
 4. Run Medusa locally and import the same sales into it. **Medusa is the system, not the data: it starts empty.**
 5. Turn the engine into a Medusa plugin, with the insight card in its admin panel.
-6. Publish it for free on npm and GitHub.
+6. Publish it for free on npm and GitHub. **Done** on 28 December 2026.
 7. **Stage two:** database and API, queue and worker, webhook, dashboard, benchmarks.
 
 **Real data we can use without asking anyone**
