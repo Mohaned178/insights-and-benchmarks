@@ -1,6 +1,6 @@
 {
   "name": "medusa-plugin-weekly-check",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Checks a Medusa store's sales every week and tells the owner which part fell, and by how much.",
   "keywords": [
     "medusa-v2",

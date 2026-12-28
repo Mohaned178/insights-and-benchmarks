@@ -2,6 +2,12 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.1.1, 28 December 2026
+
+Documents only. The plugin itself did not change.
+
+- The README now says that only one part is named each week, even if two fall at the same time.
+
 ## 0.1.0, 28 December 2026
 
 The first version.
