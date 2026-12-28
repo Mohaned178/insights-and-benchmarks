@@ -109,6 +109,7 @@ describe("createCounter", () => {
 
   it.each([
     ["one currency", [order(), order()], "eur"],
+    ["one currency, written differently", [order({ currency_code: "EUR" }), order()], "eur"],
     ["two currencies", [order(), order({ currency_code: "usd" })], null],
     ["no orders", [], null],
   ])("gives the currency for %s", (_, orders, expected) => {

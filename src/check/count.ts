@@ -50,7 +50,7 @@ export function createCounter({
       const country = order.shipping_address?.country_code?.toLowerCase() || null
       if (channel) channels.add(channel)
       if (country) ordersPerCountry.set(country, (ordersPerCountry.get(country) ?? 0) + 1)
-      currencies.add(order.currency_code)
+      currencies.add(order.currency_code.toLowerCase())
 
       for (const { quantity, unit_price, product } of order.items) {
         if (quantity <= 0) continue
