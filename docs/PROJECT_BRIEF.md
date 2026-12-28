@@ -6,7 +6,7 @@ Read this file first. It replaces the chat history. When it disagrees with anoth
 
 ## Goal
 
-1. **First:** a finished, working and well-tested system that Mohanad, a backend developer, can explain in his CV.
+1. **First:** a finished, working and well-tested system.
 2. **Also wanted:** real people using it. This shapes the first version, but finding users never blocks the work.
 
 For the first version, the second goal means:
@@ -81,7 +81,7 @@ The engine is the same in both.
 3. **Run the engine on the real data.** If it fails here, change it before building more.
 4. Run Medusa locally and import the same sales into it. **Medusa is the system, not the data: it starts empty.**
 5. Turn the engine into a Medusa plugin, with the insight card in its admin panel.
-6. Publish it for free on npm and GitHub, then show it to Medusa developers on Discord with the same picture and accuracy.
+6. Publish it for free on npm and GitHub.
 7. **Stage two:** database and API, queue and worker, webhook, dashboard, benchmarks.
 
 **Real data we can use without asking anyone**
@@ -183,7 +183,7 @@ Segments here are product group and UK or abroad. The alert "sales fell 10%" wou
 
 The database and queue design was tested on a local PostgreSQL 19: 4 platforms sending at once, 1.6 million rows, 3 workers, and a worker killed in the middle of a job. Nothing was lost or counted twice.
 
-**Not tested:** a second real store, Render, Neon, webhook retries, and the API of stage two. The plugin was tested inside Medusa 2.18.0 and 2.25.5, and as an installed package in new stores on 2.18.0 and 2.25.6. Nobody has confirmed that they would pay for this.
+**Not tested:** a second real store, Render, Neon, webhook retries, and the API of stage two. The plugin was tested inside Medusa 2.18.0 and 2.25.5, and as an installed package in new stores on 2.18.0 and 2.25.6.
 
 ## 6. Limits we found
 
@@ -191,24 +191,6 @@ The database and queue design was tested on a local PostgreSQL 19: 4 platforms s
 - **OnlyBoth** already sells benchmarking to SaaS companies.
 - **Render free plan:** the service sleeps after 15 quiet minutes.
 - **Neon free plan:** 1 GB of storage and limited running hours, so the database must be allowed to sleep.
-
-### Who else does this (checked 27 December 2026, from public pages only)
-
-| Product | What it does | Names where a drop happened? |
-|---|---|---|
-| Agilo Analytics (Medusa) | Totals, charts, top products. About 8,000 downloads a month | No |
-| Store Analytics v2 (Medusa) | Totals, compares two periods. About 5,700 downloads a month | No |
-| Analytics Studio (Medusa) | Reports split by country, channel or product, change against the last period | No, the owner has to look |
-| Pevey Analytics (Medusa) | Visitor events and checkout funnel | No |
-| Medusa MCP (official, Medusa Cloud) | An AI agent can read orders and write reports when asked | Possible, but only when the owner asks |
-| Causely (Shopify, free) | Breaks a revenue change down by channel, region, segment and product | Yes. 0 reviews |
-| Matriq (WooCommerce) | Daily diagnosis; product-level cause is listed among its features | Partly. No reviews |
-
-**What this means**
-
-- We found nobody doing this automatically inside Medusa.
-- Similar tools exist on Shopify and WooCommerce, and the ones we checked have no reviews. Demand is unproven.
-- Our difference: runs by itself every week, stays silent when nothing is clear, tested on real sales, open source, and no data leaves the store.
 
 ## 7. Open questions
 

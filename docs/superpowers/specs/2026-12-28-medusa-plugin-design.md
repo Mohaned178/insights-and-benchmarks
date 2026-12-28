@@ -13,10 +13,7 @@ How to read the marks:
 
 A free Medusa plugin that checks a store's sales once a week and tells the owner which part of the store fell, and by how much. It says where, never why. When nothing is clear, it says so.
 
-Two reasons to build it:
-
-1. A finished, tested system that Mohanad can explain in his CV.
-2. Real stores using it. This shapes the design (easy to install, a result on the first day, no data leaves the store), but finding users never blocks the work.
+The reason to build it: real stores using it. This shapes the design (easy to install, a result on the first day, no data leaves the store), but finding users never blocks the work.
 
 **Goals**
 
