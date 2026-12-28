@@ -114,6 +114,7 @@ Data: Chen, D. (2012). *Online Retail II* [Dataset]. UCI Machine Learning Reposi
 
 ## What it cannot see
 
+- **A second drop.** Only one part is named each week. If two parts fall at the same time, the page names one of them and does not mention the other.
 - **Small parts.** Under about 8% of the store, a part is not reported even if its sales stop, unless the rest of the store grew.
 - **Very large parts.** Above 60% of the store, a part is not named.
 - **New parts.** For about its first nine weeks, a part cannot be reported.
