@@ -22,6 +22,20 @@ describe("dateIn", () => {
     expect(dateIn("UTC")(moment)).toBe("2026-12-27")
     expect(dateIn("Africa/Cairo")(moment)).toBe("2026-12-28")
   })
+
+  it("does not need Swedish language data", () => {
+    const { DateTimeFormat } = Intl
+    // A Node.js built with English only answers in English, whatever language is asked for.
+    const englishOnly = jest
+      .spyOn(Intl, "DateTimeFormat")
+      .mockImplementation(((_: unknown, options: Intl.DateTimeFormatOptions) =>
+        new DateTimeFormat("en-US", options)) as any)
+
+    const date = dateIn("UTC")(new Date("2026-12-27T22:30Z"))
+    englishOnly.mockRestore()
+
+    expect(date).toBe("2026-12-27")
+  })
 })
 
 describe("weekNumber", () => {

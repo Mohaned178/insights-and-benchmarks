@@ -11,14 +11,17 @@ const addDays = (date: string, days: number) => new Date(toMoment(date).getTime(
 
 /** The date of a moment on the store's own calendar. */
 export function dateIn(timezone: string): (moment: Date) => string {
-  // Swedish dates are written 2026-12-21.
-  const format = new Intl.DateTimeFormat("sv-SE", {
+  const format = new Intl.DateTimeFormat("en-US", {
     timeZone: timezone,
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
   })
-  return (moment) => format.format(moment)
+  return (moment) => {
+    const parts = format.formatToParts(moment)
+    const part = (type: string) => parts.find((item) => item.type === type)!.value
+    return `${part("year")}-${part("month")}-${part("day")}`
+  }
 }
 
 /** The first day of the last week that is over. */
