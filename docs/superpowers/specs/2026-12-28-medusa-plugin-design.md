@@ -375,11 +375,11 @@ Medusa starts a plugin's jobs without extra setup, but only in a server whose wo
 
    | What stops | Exact name, at least | Exact name, measured on 28 December | Found, measured on 28 December |
    |---|---|---|---|
-   | A top category | 80% | 85% (508) | 100% (600) |
-   | A middle category | 75% | 80% (477) | 99.7% (598) |
-   | A lowest category | 70% | 78% (469) | 99% (595) |
-   | A lowest category in one channel | 75% | 85% (508) | 98% (590) |
-   | Nothing | | | alerts: 0.2% (6 of 2,500), at most 1% allowed |
+   | A top category | 80% | 84% (505) | 99.8% (599) |
+   | A middle category | 75% | 80% (478) | 99.8% (599) |
+   | A lowest category | 70% | 81% (488) | 99.5% (597) |
+   | A lowest category in one channel | 75% | 85% (507) | 99.2% (595) |
+   | Nothing | | | alerts: 0.4% (11 of 2,500), at most 1% allowed |
 
 4. Running the check twice, at the same time, or stopping it halfway leaves one correct row.
 

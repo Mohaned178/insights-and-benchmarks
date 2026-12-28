@@ -1,6 +1,6 @@
 # Insights + Benchmarks: project brief
 
-Last updated: 28 December 2026. Status: all five steps of the design's build order are built. The package is not published yet.
+Last updated: 28 December 2026. Status: all five steps of the design's build order are finished. Version 0.1.0 is ready to publish on npm.
 
 Read this file first. It replaces the chat history. When it disagrees with another file in `docs/`, this file wins.
 
@@ -46,7 +46,7 @@ The engine is the same in both.
 | Online stores first, design stays general | Real data and an open system both exist. Other fields may work, but each must be tested first, see section 5 |
 | Stores stay the first field, confirmed after checking other fields | Tested on real sales. Next field after the first version: website visits (Umami), not tested yet |
 | First version is a Medusa plugin | A real system we can build on without asking anyone, in Node.js and TypeScript |
-| When the whole store falls together, show a neutral message | "Sales fell in every section." No section is blamed |
+| When the whole store falls together, show a neutral message | "The whole store was quieter: 24% below its usual week." No section is blamed |
 | 12 weeks of history before the first result | The only length tested so far. Try 8 weeks on the real data. A store with old orders gets its first result at once |
 | One finding per store per week | The owner knows where to start |
 | Detect with the number of order lines, and show the money next to it | Steadier on the real store, see section 5 |
@@ -151,9 +151,11 @@ Gap −82.5, which is 4.8 times the noise. Impact −11.4. Both limits pass, so 
 
 **Main weakness:** in small stores, with about 84 orders a week, only 12% of problems are found. In medium stores it is 62%, and in large stores 96%.
 
+These numbers come from the first simulation, before the plugin's engine was written. The plugin's own numbers for each store size are in the README.
+
 ### Real store: *Online Retail II* (27 December 2026)
 
-After cleaning: 39,516 orders over two years, about 345 orders in a normal week.
+After cleaning: 39,328 orders over two years (39,516 before sales that were cancelled later are removed), about 345 orders in a normal week.
 
 **Cleaning rules**
 

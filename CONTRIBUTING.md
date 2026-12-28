@@ -27,13 +27,13 @@ The tests and the preview make their own temporary databases and delete them.
 
 | Command | What it does |
 |---|---|
-| `pnpm preview` | Opens a store with invented results, to see the page. Press Enter for the next state |
+| `pnpm preview` | Starts a store with invented results on port 9000 and prints the address and the login. Press Enter for the next state of the page |
 | `pnpm test` | Unit tests |
 | `pnpm typecheck` | Type check |
 | `pnpm test:accuracy` | The engine on simulated stores and on the real store. Also checks the README's table of store sizes |
 | `pnpm test:integration` | Job, table and route inside Medusa. A few minutes |
 | `pnpm test:large` | The real store's orders inside Medusa |
-| `npm pack --dry-run` | Builds the package and lists its files |
+| `npm pack --dry-run` | Builds the package and lists its files. It first prints an error about `ts-node`, which is harmless |
 
 The real store tests are skipped without their sales file. To run them, download [Online Retail II](https://doi.org/10.24432/C5CG6D) and unpack it to `docs/online+retail+ii/online_retail_II.xlsx`. Git ignores it. Never commit its rows.
 
@@ -51,6 +51,7 @@ GitHub runs all of these on every push to `main` and every pull request, except 
 | `src/admin` | The page |
 | `accuracy` | How often the engine is right |
 | `integration-tests` | The plugin inside Medusa, and the preview |
+| `docs` | The design, the plans of each step, and drafts of a later hosted service with benchmarks, which is not built |
 
 The formula and the reasons behind it are in [the design](docs/superpowers/specs/2026-12-28-medusa-plugin-design.md).
 

@@ -11,8 +11,8 @@ A free Medusa plugin that checks your store's sales once a week and tells you wh
 ## Is it for your store?
 
 - You use Medusa 2.18 or newer. Tested with 2.18.0, 2.25.5 and 2.25.6.
-- You sell about 300 order lines a week or more. An order line is one product variant in one order: three equal shirts count as one. Under 100 lines in a usual week there is no check, and the page says so.
-- You have 13 full weeks of orders. The week of your very first order is not counted, because it may be incomplete. Old orders count, so a store with enough history gets its first result within an hour. In a new store the page shows how many of the 12 weeks before the checked one exist: 8 full weeks show as "7 of 12".
+- You sell about 300 order lines a week or more. An order line is one product variant in one order: three of the same shirt count as one. Under 100 lines in a usual week there is no check, and the page says so.
+- You have orders from 13 full weeks: the checked week and the 12 before it. The week of your very first order does not count, because it may be incomplete. Old orders count, so a store with enough history gets its first result within an hour. In a new store the page counts up, for example "Collecting history: 7 of 12 weeks."
 - There is something to compare: products in at least two categories, or sales in more than one channel or country.
 
 ## Install
@@ -74,6 +74,7 @@ A wrong name or value stops Medusa at the start, with an error that names the se
 | Nothing clear, or the whole store fell by less than 20% | "No clear drop this week. Small drops can be missed." |
 | Not enough weeks yet | "Collecting history: 7 of 12 weeks." |
 | Too few sales | "Too few sales to check: about 60 lines in a usual week. At least 100 are needed." |
+| The check stopped running | After 9 days, above the last result: "Last checked on 28 Dec 2026. The check has not run since then." Look for an error in the server's log, and check the worker mode |
 
 A part is a category at any level, a sales channel, or a category in one channel. If all your orders come from one channel, countries are used instead: your main country, and everything abroad. With one channel and one country, only categories are compared.
 
@@ -81,7 +82,7 @@ A part is a category at any level, a sales channel, or a category in one channel
 
 ## How accurate is it?
 
-We tested it on two years of a real shop's sales, about one million order lines. That shop sells about 8,000 lines in a usual week. **In a smaller store more drops are missed,** see the last table.
+We tested it on two years of a real shop's sales, about one million order lines. That shop sells about 8,000 lines in a usual week. **In a smaller store more drops are missed.** See the last table.
 
 - **75 weeks, unchanged:** a part was named once. Sales abroad had really fallen that week, from 987 lines to 368. In 5 other weeks the page would say that the whole store was quieter. Weeks around the Christmas closures were left out.
 - **Drops that we added,** to parts of at least 10% of the shop:
@@ -97,7 +98,7 @@ The last row shows a limit. About 92% of that shop's lines come from one country
 
 That shop has no category tree, so its products were grouped by words in their names. Stores with three levels of categories could only be simulated: with 1,000 lines a week, when a category of 10% to 60% of the store stopped, nearly every case was found, and about 8 of 10 had exactly the right name. The others named a different part, often only a piece of that category. The rules were tuned on the same real shop, and no second shop has confirmed them yet.
 
-**The size of your store matters.** This table comes from simulated stores, so a real store can do better or worse. One part, 10% to 60% of the store, falls in the last week. Each range goes from the hardest kind of part to find to the easiest:
+**The size of your store matters.** This table comes from simulated stores, so a real store can do better or worse. One part, 10% to 60% of the store, falls in the last week. We tested four kinds of part: a top, a middle and a lowest category, and a lowest category in one channel. Each range goes from the kind that is found least often to the kind that is found most often:
 
 | Lines a week | Sales stop: found | Fall by 80%: found | Fall by 50%: found | False alerts |
 |---|---|---|---|---|
