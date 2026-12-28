@@ -7,6 +7,7 @@
     "test:accuracy": "jest --config accuracy/jest.config.js",
     "test:integration": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config integration-tests/jest.config.js --testMatch=**/http/*.spec.ts --runInBand --forceExit",
     "test:large": "node --expose-gc --experimental-vm-modules node_modules/jest/bin/jest.js --config integration-tests/jest.config.js --testMatch=**/large/*.spec.ts --runInBand --forceExit",
+    "preview": "node --env-file=.env integration-tests/preview.js",
     "measure:reading": "node --expose-gc --env-file=.env integration-tests/large/reading-time.js",
     "typecheck": "tsc --noEmit"
   },
